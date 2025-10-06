@@ -62,18 +62,6 @@ export class BookingDataManager {
             console.log('Fetching fresh booking data...');
             const response = await BookingService.fetchBookingData();
 
-            // if (response.success) {
-            //     await Storage.saveBookingData(response.data);
-            //     this.currentData = response.data;
-            //     console.log('Fresh booking data fetched and cached');
-            // } else {
-            //     this.error = response.error;
-            //     console.error('Failed to fetch booking data:', response.error);
-            // }
-
-            // this.isLoading = false;
-            // this.notifyListeners(this.getCurrentData());
-            // return this.getCurrentData();
             if (response.success) {
                 await Storage.saveBookingData(response.data);
                 this.currentData = response.data;
@@ -82,7 +70,7 @@ export class BookingDataManager {
                 this.error = response.error;
             }
             this.isLoading = false;
-            this.notifyListeners(this.getCurrentData());   // ← 保证 UI 立即收到新数据
+            this.notifyListeners(this.getCurrentData());
             return this.getCurrentData();
         } catch (error) {
             this.isLoading = false;
