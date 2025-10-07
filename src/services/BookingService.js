@@ -3,7 +3,9 @@ import mockData from './mockData.json';
 export class BookingService {
     static async fetchBookingData() {
         await new Promise(resolve => setTimeout(resolve, 1000));
-        if (Math.random() < 0.1) throw new Error('Network fake error');
+        if (Math.random() < 0.1) {
+            throw new Error('Network fake error');
+        }
 
         const now = new Date();
         const dynamicData = {

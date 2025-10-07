@@ -8,7 +8,7 @@ import {
     TouchableOpacity,
     Alert,
 } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { bookingDataManager } from '../dataManager/BookingDataManager';
 import { styles } from './BookingList.styles';
 
@@ -121,6 +121,11 @@ export const BookingList = () => {
                 data={data.segments}
                 renderItem={renderSegment}
                 keyExtractor={(item) => item.id.toString()}
+                getItemLayout={(_data, index) => ({
+                    length: 120,
+                    offset: 120 * index,
+                    index,
+                })}
                 contentContainerStyle={styles.listContent}
                 refreshControl={
                     <RefreshControl
